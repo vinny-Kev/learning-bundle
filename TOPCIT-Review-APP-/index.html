@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOPCIT Review App</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍎</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <button class="sidebar-toggle" id="sidebar-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="container">
+            <h1 class="logo">TOPCIT Reviewer App</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+                <button class="nav-btn" data-section="flashcards">Flashcards</button>
+                <button class="nav-btn" data-section="tests">Tests</button>
+                <button class="nav-btn" data-section="progress">Progress</button>
+                <button class="nav-btn" data-section="notes">Notes</button>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-section">
+                <h3><i class="fas fa-cog"></i> Settings</h3>
+                <ul>
+                    <li><a href="#notifications">Notifications</a></li>
+                    <li><a href="#preferences">Study Preferences</a></li>
+                    <li><a href="#language">Language</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3><i class="fas fa-credit-card"></i> Payment</h3>
+                <ul>
+                    <li><a href="#subscription">Subscription</a></li>
+                    <li><a href="#billing">Billing History</a></li>
+                    <li><a href="#upgrade">Upgrade Plan</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3><i class="fas fa-user"></i> Account</h3>
+                <ul>
+                    <li><a href="#profile">Profile</a></li>
+                    <li><a href="#progress">My Progress</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3><i class="fas fa-shield-alt"></i> Security</h3>
+                <ul>
+                    <li><a href="#password">Change Password</a></li>
+                    <li><a href="#privacy">Privacy Settings</a></li>
+                    <li><a href="#data">Data & Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <h2>Welcome to ITCS Certification Review</h2>
+                <p class="welcome-text">Breeze through topics with short sessions — icons and charts make it easier to pick what to study next.</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-brain"></i>
+                        <h3>Topics Covered</h3>
+                        <p>15</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-question-circle"></i>
+                        <h3>Questions</h3>
+                        <p>500+</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3>High Score</h3>
+                        <p>95%</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>Study Time</h3>
+                        <p>24h</p>
+                    </div>
+                </div>
+                <div class="quick-actions">
+                    <button class="action-btn primary" onclick="document.querySelector('[data-section=flashcards]').click()">Start Flashcards</button>
+                    <button class="action-btn secondary" onclick="document.querySelector('[data-section=tests]').click()">Take Tests</button>
+                </div>
+                <div class="dashboard-chart" style="max-width:960px;margin:1.5rem auto;text-align:left;">
+                    <h3 style="margin:0 0 0.5rem 0;color:var(--text-dark);font-size:1.05rem;">Topics overview</h3>
+                    <canvas id="dashboard-topics-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="flashcards" class="section">
+            <div class="container">
+                <h2>Flashcards</h2>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-front">
+                            <h3>What is TCP/IP?</h3>
+                        </div>
+                        <div class="flashcard-back">
+                            <p>Transmission Control Protocol/Internet Protocol - the basic communication language or protocol of the Internet.</p>
+                        </div>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button class="control-btn flip">Flip</button>
+                        <button class="control-btn next-card">Next</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tests" class="section">
+            <div class="container">
+                <h2>Practice Tests</h2>
+                <div class="category-grid" id="category-grid">
+                    <!-- Categories will be populated by JS -->
+                </div>
+                <div class="test-container" id="test-container" style="display: none;">
+                    <div class="test-header">
+                        <h3 id="test-category">Category</h3>
+                        <div class="test-progress">
+                            <span id="current-question">1</span> / <span id="total-questions">10</span>
+                        </div>
+                        <button class="back-btn" id="back-to-categories">Back to Categories</button>
+                    </div>
+                    <div class="question-card" id="test-question-card">
+                        <p id="test-question">Question text here</p>
+                        <textarea id="answer-input" placeholder="Type your answer here..." rows="4"></textarea>
+                    </div>
+                    <div class="test-controls">
+                        <button class="control-btn" id="prev-question">Previous</button>
+                        <button class="control-btn" id="next-question">Next</button>
+                        <button class="control-btn primary" id="submit-test">Submit Test</button>
+                    </div>
+                    <div class="test-results" id="test-results" style="display: none;">
+                        <h3>Test Completed!</h3>
+                        <p>You answered <span id="answered-count">0</span> out of <span id="total-count">10</span> questions.</p>
+                        <p>Time taken: <span id="time-taken">0:00</span></p>
+                        <button class="control-btn" id="retake-test">Retake Test</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="progress" class="section">
+            <div class="container">
+                <h2>Your Progress</h2>
+                <div class="progress-grid">
+                    <div class="progress-card" style="background-color: #f5f5f5;">
+                        <h3>Network Security</h3>
+                        <canvas id="network-security-chart"></canvas>
+                    </div>
+                    <div class="progress-card" style="background-color: #e6f7ff;">
+                        <h3>Cloud Computing</h3>
+                        <canvas id="cloud-computing-chart"></canvas>
+                    </div>
+                    <div class="progress-card" style="background-color: #fff5e6;">
+                        <h3>Cybersecurity Fundamentals</h3>
+                        <canvas id="cybersecurity-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="notes" class="section">
+            <div class="container">
+                <h2>Notes</h2>
+                <div class="notes-grid">
+                    <div class="note-card">
+                        <h3>Book Title 1</h3>
+                        <p>A brief description of the book goes here.</p>
+                        <button class="audio-btn">
+                            <i class="fas fa-headphones"></i> Audio Book
+                        </button>
+                    </div>
+                    <div class="note-card">
+                        <h3>Book Title 2</h3>
+                        <p>A brief description of the book goes here.</p>
+                        <button class="audio-btn">
+                            <i class="fas fa-headphones"></i> Audio Book
+                        </button>
+                    </div>
+                    <div class="note-card">
+                        <h3>Book Title 3</h3>
+                        <p>A brief description of the book goes here.</p>
+                        <button class="audio-btn">
+                            <i class="fas fa-headphones"></i> Audio Book
+                        </button>
+                    </div>
+                </div>
+                <button class="create-notes-btn">
+                    <i class="fas fa-plus"></i> Create Notes
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© Built by Kevin Maglaqui</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const ctx1 = document.getElementById('network-security-chart').getContext('2d');
+        const networkSecurityChart = new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Remaining'],
+                datasets: [{
+                    data: [80, 20],
+                    backgroundColor: ['#8b0000', '#cccccc']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+        const ctx2 = document.getElementById('cloud-computing-chart').getContext('2d');
+        const cloudComputingChart = new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Remaining'],
+                datasets: [{
+                    data: [60, 40],
+                    backgroundColor: ['#8b0000', '#cccccc']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+        const ctx3 = document.getElementById('cybersecurity-chart').getContext('2d');
+        const cybersecurityChart = new Chart(ctx3, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Remaining'],
+                datasets: [{
+                    data: [90, 10],
+                    backgroundColor: ['#8b0000', '#cccccc']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top'
+                    }
+                }
+            }
+        });
+
+        document.querySelectorAll('.audio-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                alert('Audio book feature coming soon!');
+            });
+        });
+
+        document.querySelector('.create-notes-btn').addEventListener('click', () => {
+            alert('Create Notes feature coming soon!');
+        });
+    </script>
+</body>
+</html>

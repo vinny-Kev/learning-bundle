@@ -1,0 +1,102 @@
+:root{
+    --sky: #87CEEB; /* skyblue */
+    --white: #ffffff;
+    --muted: #6b7280;
+    --card: #f8fafc;
+    --accent: #0ea5e9;
+}
+
+/* Basic layout */
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background:var(--white);
+    color:#0f172a;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+.container{
+    max-width:1000px;
+    margin:0 auto;
+    padding:1.25rem;
+}
+
+/* Header */
+.site-header{
+    background: linear-gradient(90deg,var(--sky), #bde9ff);
+    color:#022c43;
+    padding:1.5rem 0;
+    box-shadow:0 2px 6px rgba(2,44,67,0.06);
+}
+.site-header h1{margin:0 0 .25rem;font-size:1.6rem}
+.site-header .lead{margin:0;color:rgba(2,44,67,.85)}
+.actions{margin-top:.75rem}
+.btn{
+    background:var(--accent);
+    color:var(--white);
+    border:0;
+    padding:.55rem .9rem;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+}
+.btn:hover{opacity:.95}
+
+/* Cards */
+.card{
+    background:var(--card);
+    border-radius:10px;
+    padding:1rem;
+    margin-top:1rem;
+    box-shadow:0 1px 2px rgba(2,6,23,0.04);
+}
+
+.flights-table table{
+    width:100%;
+    border-collapse:collapse;
+    border: 1px solid rgba(2,6,23,0.08);
+    background: var(--white);
+}
+.flights-table th,
+.flights-table td{
+    text-align:left;
+    padding:.6rem .75rem;
+    border-bottom:1px solid rgba(2,6,23,0.06);
+    vertical-align:middle;
+}
+.flights-table thead th{
+    background:linear-gradient(180deg, rgba(14,165,233,0.06), transparent);
+    color:#06364d;
+    font-weight:700;
+    position:sticky;
+    top:0;
+    z-index:2;
+}
+.flights-table tbody tr:nth-child(odd){background:rgba(135,206,235,0.04)}
+.flights-table tbody tr:hover{background:rgba(14,165,233,0.08)}
+
+/* Stronger cell borders and small separators */
+.flights-table td + td, .flights-table th + th{border-left:1px solid rgba(2,6,23,0.04)}
+
+/* Responsive wrapper */
+.table-wrap{overflow:auto;border-radius:8px}
+
+/* Small tweaks */
+.flights-table thead th{padding:.75rem .9rem}
+.flights-table td{padding:.6rem .9rem}
+.flights-table .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;}
+
+/* Make table header appear elevated */
+.flights-table thead th::after{content:'';display:block;height:6px;margin-top:6px}
+
+.muted{color:var(--muted)}
+
+/* Footer */
+.site-footer{padding:1rem 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* Responsive tweaks */
+@media (max-width:640px){
+    .site-header h1{font-size:1.25rem}
+    .container{padding:.75rem}
+}

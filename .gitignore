@@ -1,0 +1,8 @@
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+node_modules/
+vendor/
+__pycache__/
