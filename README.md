@@ -14,6 +14,4 @@ A collection of smaller exercises and tutorial-based projects, kept in one place
 | `scream.qn/` | Static personal site | HTML / CSS / JS |
 | `TOPCIT-Review-APP-/` | Prototype review app (client + server) | TypeScript |
 
-Notes:
-- Secrets are not committed: `.env.example` files contain placeholders only.
-- Several folders started from tutorials or framework starters; per-folder attribution is still pending.
+
